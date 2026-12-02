@@ -1,0 +1,375 @@
+.hm {
+  background: #fff;
+  color: #000;
+  font-family: inherit;
+}
+
+.hm img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hm a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.hm-center {
+  text-align: center;
+}
+
+/* ---------- Buttons ---------- */
+.hm-btn {
+  display: inline-block;
+  padding: 13px 30px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: 1px solid #000;
+  transition: opacity 0.2s;
+}
+.hm-btn:hover {
+  opacity: 0.8;
+}
+.hm-btnDark {
+  background: #000;
+  color: #fff !important;
+}
+.hm-btnLight {
+  background: #fff;
+  color: #000 !important;
+  border-color: #fff;
+}
+
+/* ---------- Hero ---------- */
+.hm-hero {
+  position: relative;
+  width: 100%;
+  height: 85vh;
+  min-height: 460px;
+  overflow: hidden;
+  background: #111;
+}
+.hm-heroVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hm-heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+}
+.hm-heroText {
+  position: absolute;
+  left: 50%;
+  bottom: 12%;
+  transform: translateX(-50%);
+  width: min(90%, 720px);
+  text-align: center;
+  color: #fff;
+}
+.hm-heroText h1 {
+  font-size: clamp(30px, 5vw, 58px);
+  font-weight: 500;
+  margin: 0 0 14px;
+  line-height: 1.1;
+}
+.hm-heroText p {
+  font-size: clamp(14px, 1.4vw, 17px);
+  margin: 0 0 26px;
+  line-height: 1.5;
+}
+
+/* ---------- Marquee ---------- */
+.hm-marquee {
+  background: #000;
+  color: #fff;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 14px 0;
+}
+.hm-marqueeInner {
+  display: inline-flex;
+  animation: hm-scroll 40s linear infinite;
+}
+.hm-marqueeInner span {
+  font-size: 13px;
+  letter-spacing: 3px;
+  font-weight: 500;
+  padding-right: 6px;
+}
+@keyframes hm-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Section headings ---------- */
+.hm-section {
+  padding: 70px clamp(16px, 3vw, 40px) 20px;
+}
+.hm-head {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 36px;
+}
+.hm-head h2 {
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+.hm-head p {
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0 0 20px;
+  color: #444;
+}
+.hm-headLight h2,
+.hm-headLight p {
+  color: #fff;
+}
+
+/* ---------- Slider ---------- */
+.hm-sliderWrap {
+  position: relative;
+}
+.hm-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: 6px;
+}
+.hm-track::-webkit-scrollbar {
+  display: none;
+}
+.hm-card {
+  flex: 0 0 calc((100% - 48px) / 4);
+  scroll-snap-align: start;
+  display: block;
+}
+.hm-cardImg {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #f1efec;
+}
+.hm-cardImg img {
+  transition: transform 0.4s;
+}
+.hm-card:hover .hm-cardImg img {
+  transform: scale(1.04);
+}
+.hm-cardName {
+  font-size: 14px;
+  margin: 12px 0 4px;
+  line-height: 1.4;
+}
+.hm-cardPrice {
+  font-size: 14px;
+  margin: 0;
+  color: #555;
+}
+.hm-arrow {
+  position: absolute;
+  top: 38%;
+  z-index: 5;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: #fff;
+  color: #000;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+.hm-left {
+  left: 8px;
+}
+.hm-right {
+  right: 8px;
+}
+
+/* ---------- Category tiles ---------- */
+.hm-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  padding: 60px clamp(16px, 3vw, 40px) 20px;
+}
+.hm-tile {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #111;
+}
+.hm-tile img {
+  transition: transform 0.4s;
+}
+.hm-tile:hover img {
+  transform: scale(1.05);
+}
+.hm-tile span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 40px 16px 20px;
+  text-align: center;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
+}
+
+/* ---------- Banner ---------- */
+.hm-banner {
+  position: relative;
+  height: 70vh;
+  min-height: 380px;
+  margin-top: 60px;
+  overflow: hidden;
+}
+.hm-bannerOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+}
+.hm-bannerText {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(90%, 620px);
+  text-align: center;
+  color: #fff;
+}
+.hm-bannerText h2 {
+  font-size: clamp(26px, 3.6vw, 44px);
+  font-weight: 500;
+  margin: 0 0 14px;
+}
+.hm-bannerText p {
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0 0 24px;
+}
+
+/* ---------- Conscious Effort ---------- */
+.hm-ce {
+  background: #000;
+  margin-top: 70px;
+  padding: 70px clamp(16px, 3vw, 40px);
+}
+.hm-ce .hm-card {
+  flex: 0 0 calc((100% - 80px) / 6);
+}
+.hm-portrait {
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+}
+.hm-cardLight .hm-cardName {
+  color: #fff;
+}
+.hm-ceBtn {
+  margin-top: 40px;
+}
+
+/* ---------- Press ---------- */
+.hm-press {
+  padding: 60px clamp(16px, 3vw, 40px) 70px;
+  text-align: center;
+}
+.hm-press h2 {
+  font-size: clamp(22px, 2.6vw, 30px);
+  font-weight: 500;
+  margin: 0 0 30px;
+}
+.hm-pressRow {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.hm-pressItem img {
+  width: auto;
+  height: 50px;
+  object-fit: contain;
+}
+.hm-pressText {
+  display: none;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1024px) {
+  .hm-card {
+    flex: 0 0 calc((100% - 32px) / 3);
+  }
+  .hm-ce .hm-card {
+    flex: 0 0 calc((100% - 48px) / 4);
+  }
+  .hm-tiles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hm-hero {
+    height: 70vh;
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 600px) {
+  .hm-card {
+    flex: 0 0 calc((100% - 12px) / 2);
+  }
+  .hm-ce .hm-card {
+    flex: 0 0 calc((100% - 24px) / 3);
+  }
+  .hm-track {
+    gap: 12px;
+  }
+  .hm-arrow {
+    display: none;
+  }
+  .hm-section {
+    padding-top: 50px;
+  }
+  .hm-tiles {
+    gap: 10px;
+    padding-top: 40px;
+  }
+  .hm-hero {
+    height: 65vh;
+  }
+  .hm-banner {
+    height: 55vh;
+  }
+  .hm-pressItem img {
+    height: 36px;
+  }
+  .hm-pressText {
+    font-size: 20px;
+  }
+  .hm-cardName,
+  .hm-cardPrice {
+    font-size: 13px;
+  }
+}

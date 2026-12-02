@@ -1,0 +1,15 @@
+.main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.title {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.text {
+  font-size: 16px;
+  color: #444;
+}
