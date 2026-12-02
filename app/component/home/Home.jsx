@@ -156,7 +156,7 @@ export default function Home() {
         />
         <div className="hm-heroOverlay" />
         <div className="hm-heroText">
-          <h1>shivam crafted fashion</h1>
+          <h1>shivam new new </h1>
           <p>
             Established in 2016, SAAHRA is India's first and leading destination
             for conscious design.
