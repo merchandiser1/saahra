@@ -1,0 +1,362 @@
+/* ================= Base ================= */
+.header {
+  --logo-scale: 3.2; /* logo chhota lage to badhao (4, 5), bada lage to ghatao (2.5) */
+  position: relative; /* sticky hata diya, ab header scroll ke saath upar jayega */
+  z-index: 100;
+  background: #000;
+  color: #fff;
+  width: 100%;
+}
+
+.topbar {
+  background: #ebe9e6;
+  color: #000;
+  text-align: center;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  padding: 8px 12px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.main {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 10px clamp(16px, 3vw, 32px) 0;
+}
+
+.logo {
+  grid-column: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Logo box: fixed size, andar image zoom hoti hai */
+.logoBox {
+  position: relative;
+  width: 260px;
+  height: 80px;
+  overflow: hidden;
+}
+
+.logoImg {
+  object-fit: contain;
+  transform: scale(var(--logo-scale));
+}
+
+.icons {
+  grid-column: 3;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 20px;
+}
+
+.icons a,
+.icons button,
+.closeBtn {
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+
+.cart {
+  position: relative;
+}
+
+.badge {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  background: #fff;
+  color: #000;
+  font-size: 11px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Desktop pe ye sab hidden */
+.icons .menuBtn,
+.closeBtn,
+.overlay,
+.chev,
+.drawerExtra {
+  display: none;
+}
+
+/* ================= Desktop links ================= */
+.links {
+  display: flex;
+  justify-content: center;
+  padding-top: 8px;
+}
+
+.item {
+  position: relative;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+}
+
+.trigger a {
+  display: block;
+  padding: 14px clamp(10px, 1.2vw, 16px);
+  color: #fff;
+  text-decoration: none;
+  font-size: clamp(12px, 1.1vw, 14px);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+}
+
+.item:hover .trigger a,
+.item:focus-within .trigger a {
+  background: #fff;
+  color: #000;
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 100%;
+  width: max-content;
+  background: #fff;
+  padding: 14px 22px 18px 20px;
+  display: none;
+  flex-direction: column;
+  z-index: 300;
+}
+
+.item:hover .dropdown,
+.item:focus-within .dropdown {
+  display: flex;
+}
+
+.dropdown a {
+  color: #000;
+  text-decoration: none;
+  font-size: 15px;
+  padding: 5px 0;
+  white-space: nowrap;
+}
+
+.dropdown a:hover {
+  opacity: 0.6;
+}
+
+/* ================= Tablet + Mobile (right drawer) ================= */
+@media (max-width: 1024px) {
+  .header {
+    --logo-scale: 2.6;
+  }
+
+  .main {
+    padding: 8px 16px;
+  }
+
+  .logoBox {
+    width: 200px;
+    height: 60px;
+  }
+
+  .icons .menuBtn {
+    display: flex;
+    padding: 6px;
+    margin-right: -6px;
+  }
+
+  .icons {
+    gap: 16px;
+  }
+
+  .hideMobile {
+    display: none !important;
+  }
+
+  .links {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    height: 100dvh;
+    width: 320px;
+    max-width: 85%;
+    background: #000;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 64px 22px 30px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    z-index: 200;
+    visibility: hidden;
+  }
+
+  .links.show {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .closeBtn {
+    display: flex;
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    padding: 6px;
+  }
+
+  .item {
+    border-bottom: 1px solid #222;
+  }
+
+  .trigger {
+    justify-content: space-between;
+  }
+
+  .trigger a {
+    flex: 1;
+    padding: 16px 0;
+    font-size: 15px;
+    white-space: normal;
+  }
+
+  .item:hover .trigger a,
+  .item:focus-within .trigger a {
+    background: none;
+    color: #fff;
+  }
+
+  .chev {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    width: 44px;
+    height: 44px;
+    transition: transform 0.2s;
+  }
+
+  .item.active .chev {
+    transform: rotate(180deg);
+  }
+
+  .dropdown,
+  .item:hover .dropdown,
+  .item:focus-within .dropdown {
+    display: none;
+  }
+
+  .item.active .dropdown {
+    display: flex;
+    position: static;
+    width: 100%;
+    min-width: 0;
+    background: transparent;
+    padding: 0 0 14px 14px;
+  }
+
+  .dropdown a {
+    color: #ddd;
+    font-size: 14px;
+    padding: 10px 0;
+    white-space: normal;
+  }
+
+  .drawerExtra {
+    display: flex;
+    flex-direction: column;
+    margin-top: 18px;
+  }
+
+  .drawerExtra a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 15px;
+    padding: 14px 0;
+  }
+
+  .overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 150;
+  }
+}
+
+/* ================= Phones ================= */
+@media (max-width: 600px) {
+  .header {
+    --logo-scale: 2.4;
+  }
+
+  .topbar {
+    font-size: 11px;
+    padding: 6px 8px;
+    gap: 4px;
+  }
+
+  .logoBox {
+    width: 150px;
+    height: 46px;
+  }
+
+  .icons {
+    gap: 14px;
+  }
+
+  .badge {
+    width: 16px;
+    height: 16px;
+    font-size: 10px;
+  }
+}
+
+/* ================= Small phones ================= */
+@media (max-width: 380px) {
+  .topbar {
+    font-size: 10px;
+  }
+
+  .topbar .sep {
+    display: none;
+  }
+
+  .main {
+    padding: 6px 12px;
+  }
+
+  .logoBox {
+    width: 130px;
+    height: 40px;
+  }
+
+  .links {
+    width: 100%;
+    max-width: 100%;
+  }
+}

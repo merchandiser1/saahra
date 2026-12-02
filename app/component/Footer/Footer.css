@@ -1,0 +1,165 @@
+.footer {
+  background: #000;
+  color: #fff;
+  padding: 80px 50px 40px;
+  position: relative;
+  font-family: inherit;
+}
+
+.footerGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 60px;
+}
+
+.footerHeading {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  margin: 0 0 25px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #222;
+}
+
+.footerCol ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footerCol li {
+  margin-bottom: 14px;
+}
+
+.footerCol li a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.footerCol li a:hover {
+  opacity: 0.7;
+}
+
+.footerText {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
+
+.footerText p {
+  margin: 0 0 12px;
+}
+
+.footerText a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.socials {
+  display: flex;
+  gap: 25px;
+  margin-top: 15px;
+}
+
+.socials a {
+  color: #fff;
+}
+
+.newsletter {
+  display: flex;
+  margin-top: 20px;
+}
+
+.newsletter input {
+  flex: 1;
+  height: 38px;
+  background: transparent;
+  border: 1px solid #fff;
+  border-right: none;
+  color: #fff;
+  padding: 0 10px;
+  outline: none;
+  min-width: 0;
+}
+
+.newsletter button {
+  background: #fff;
+  color: #000;
+  border: none;
+  padding: 0 14px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+.footerBottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 100px;
+}
+
+.footerBottom span {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.payments {
+  display: flex;
+  gap: 14px;
+  margin-right: 60px;
+}
+
+.payments img {
+  height: 22px;
+  width: auto;
+  border-radius: 3px;
+}
+
+.whatsapp {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 56px;
+  height: 56px;
+  background: #25d366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 999;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .footerGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .footer {
+    padding: 50px 20px 30px;
+  }
+  .footerGrid {
+    grid-template-columns: 1fr;
+  }
+  .footerBottom {
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+    margin-top: 50px;
+  }
+  .payments {
+    margin-right: 0;
+    flex-wrap: wrap;
+  }
+}
