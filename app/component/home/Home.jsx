@@ -1,303 +1,198 @@
 "use client";
 import { useRef } from "react";
 import Link from "next/link";
+import { Playfair_Display, Cabin } from "next/font/google";
 import "./home.css";
 
-const slug = (s) =>
-  s
-    .toLowerCase()
-    .replace(/&/g, "and")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
+const playfair = Playfair_Display({ subsets: ["latin"], variable: "--hm-serif" });
+const cabin = Cabin({ subsets: ["latin"], variable: "--hm-sans" });
 
-/* Images abhi public ki s1..s5.webp se cycle ho rahi hain.
-   Apni images ka path yahan badal dena, jaise "/products/chloe.webp" */
+/* ===== Demo content: apna content yahan badlein ===== */
+const BRAND = "Your Brand";
+const HANDLE = "@yourbrand"; // gallery heading wala handle
+const VIDEO = "/saahraVideo.mp4";
 const img = (i) => `/s${(i % 5) + 1}.webp`;
+const list = (label, count) =>
+  Array.from({ length: count }, (_, i) => `${label} ${i + 1}`);
 
-const newIn = [
-  { name: "Chloe - Oval", price: "Rs. 2,200.00" },
-  { name: "Corolla", price: "Rs. 4,300.00" },
-  { name: "The Confessions Choker in Icy Blue", price: "Rs. 9,500.00" },
-  { name: "The Koko Runway Klutch in Cosmos Black", price: "Rs. 42,000.00" },
-  { name: "Asparagus Green Co-ord Set", price: "Rs. 12,990.00" },
-  { name: "Bloom Barrel Pant", price: "Rs. 8,500.00" },
-  { name: "Bloom Top", price: "Rs. 7,500.00" },
-];
+const newIn = list("New Product", 8);
+const trending = list("Trending Product", 10);
+const collections = list("Label", 10);
+const people = list("Member", 12);
+const gallery = list("Look", 7);
+const press = list("Press Logo", 6);
+const categories = ["Womenswear", "Bags", "Jewellery", "Sleepwear"];
+const words = ["Responsible", "Handcrafted", "Closed Loop", "Circular", "Climate Positive", "Community"];
 
-const trending = [
-  { name: "The Koko Runway Klutch in Cosmos Black", price: "Rs. 42,000.00" },
-  { name: "Asparagus Green Co-ord Set", price: "Rs. 12,990.00" },
-  { name: "Bloom Barrel Pant", price: "Rs. 8,500.00" },
-  { name: "Bloom Top", price: "Rs. 7,500.00" },
-  { name: "Bookmark Grid Kurta", price: "Rs. 9,500.00" },
-  { name: "Dia Dress", price: "Rs. 26,700.00" },
-  { name: "Dusk Leaf Culottes", price: "Rs. 8,500.00" },
-  { name: "Dusk Leaf Shirt", price: "Rs. 10,500.00" },
-  { name: "Earth crest cord - set", price: "Rs. 14,200.00" },
-  { name: "Gather Shirt", price: "Rs. 5,990.00" },
-  { name: "Gather Short Dress", price: "Rs. 7,990.00" },
-  { name: "Hazel Classic Shirt", price: "Rs. 8,500.00" },
-  { name: "Ivory-Tiffany Blue Panel Maxi Dress", price: "Rs. 11,990.00" },
-  { name: "Koko Conch Shell Earrings", price: "Rs. 10,500.00" },
-  { name: "Koko Embellised Klutch in Champagne Sand", price: "Rs. 69,500.00" },
-  { name: "Lara Dress", price: "Rs. 32,500.00" },
-  { name: "Laranya", price: "Rs. 2,800.00" },
-  { name: "Le Palm Serefina Earcuffs", price: "Rs. 12,500.00" },
-  { name: "Leapord Crystal Drop Earrings", price: "Rs. 16,500.00" },
-  { name: "Line ear cuffs", price: "Rs. 2,100.00" },
-];
-
-const categories = [
-  { name: "Womenswear", href: "/clothing" },
-  { name: "Bags", href: "/bags" },
-  { name: "Jewellery", href: "/jewellery" },
-  { name: "Sleepwear", href: "/clothing/sleepwear-and-loungewear" },
-];
-
-const brands = [
-  "Ahmev",
-  "ATBW",
-  "Eeda",
-  "Leh Studios",
-  "Neora",
-  "Nihiraa",
-  "Ofrida",
-  "Outhouse",
-  "Rias Jaipur",
-  "Shibui",
-  "Sleeplove",
-  "POC",
-];
-
-const people = [
-  "Dia Mirza",
-  "Nikhil Mehra",
-  "Bandana Tewari",
-  "Shani Himanshu",
-  "David Abraham",
-  "Yogesh Chaudhary",
-  "Anjul Bhandari",
-  "Nand Kishore Chaudhary",
-  "Gaurav Jai Gupta",
-  "Rahul Mishra",
-  "Amit Aggarwal",
-  "Sujata Assomull",
-  "Anita Dongre",
-  "Archana Rao",
-  "Aisha Rao",
-  "Mrunalini Rao",
-  "Gaurang Shah",
-];
-
-/* Logos public/press/ folder mein rakho. Image na ho to naam text mein dikh jayega */
-const press = [
-  { name: "The Telegraph", src: "/press/telegraph.png" },
-  { name: "The Times of India", src: "/press/toi.png" },
-  { name: "NDTV", src: "/press/ndtv.png" },
-];
-
-const marqueeText =
-  "RESPONSIBLE • HANDCRAFTED • CLOSED LOOP • CIRCULAR • CLIMATE POSITIVE • COMMUNITY • ";
-
-/* ---------- Reusable slider ---------- */
-function Slider({ children }) {
+/* ===== Reusable slider (arrows upar ya neeche) ===== */
+function Slider({ children, className = "", footer }) {
   const ref = useRef(null);
-  const scroll = (dir) => {
-    const el = ref.current;
-    if (el) el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
+  const scroll = (dir) =>
+    ref.current?.scrollBy({ left: dir * ref.current.clientWidth * 0.8, behavior: "smooth" });
+
   return (
-    <div className="hm-sliderWrap">
-      <button
-        className="hm-arrow hm-left"
-        onClick={() => scroll(-1)}
-        aria-label="Previous"
-      >
-        ‹
-      </button>
+    <div className={`hm-slider ${className}`}>
       <div className="hm-track" ref={ref}>
         {children}
       </div>
-      <button
-        className="hm-arrow hm-right"
-        onClick={() => scroll(1)}
-        aria-label="Next"
-      >
-        ›
-      </button>
+      <div className="hm-controls">
+        <div>{footer}</div>
+        <div className="hm-arrows">
+          <button type="button" onClick={() => scroll(-1)} aria-label="Previous">‹</button>
+          <button type="button" onClick={() => scroll(1)} aria-label="Next">›</button>
+        </div>
+      </div>
     </div>
   );
 }
 
-function ProductCard({ p, i }) {
+/* ===== Product / collection card ===== */
+function Card({ name, i, price }) {
   return (
-    <Link href={`/products/${slug(p.name)}`} className="hm-card">
+    <div className="hm-card">
       <div className="hm-cardImg">
-        <img src={img(i)} alt={p.name} loading="lazy" />
+        <img src={img(i)} alt={name} loading="lazy" />
       </div>
-      <p className="hm-cardName">{p.name}</p>
-      <p className="hm-cardPrice">{p.price}</p>
-    </Link>
+      <p className="hm-cardName">{name}</p>
+      {price && <p className="hm-price">{price}</p>}
+    </div>
   );
 }
 
 export default function Home() {
   return (
-    <div className="hm">
-      {/* 1. HERO */}
-      <section className="hm-hero">
-        <video
-          className="hm-heroVideo"
-          src="/saahraVideo.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-        />
-        <div className="hm-heroOverlay" />
-        <div className="hm-heroText">
-          <h1>Consciously crafted fashion</h1>
-          <p>
-            Established in 2016, SAAHRA is India's first and leading destination
-            for conscious design.
-          </p>
-          <Link href="/bestsellers" className="hm-btn hm-btnLight">
-            Shop Bestsellers
-          </Link>
-        </div>
+    <div className={`hm ${playfair.variable} ${cabin.variable}`}>
+      {/* ===== 1. Top video ===== */}
+      <section className="hm-video">
+        <video src={VIDEO} autoPlay muted loop playsInline />
       </section>
 
-      {/* 2. MARQUEE */}
+      {/* ===== 2. Intro text (video ke neeche) ===== */}
+      <section className="hm-intro">
+        <h1>Consciously crafted fashion</h1>
+        <p>
+          {BRAND} is a <em>demo</em> destination for <em>conscious</em> design.
+        </p>
+        <Link href="/bestsellers" className="hm-link">Shop Bestsellers</Link>
+      </section>
+
+      {/* ===== 3. Moving strip ===== */}
       <div className="hm-marquee">
         <div className="hm-marqueeInner">
-          {[0, 1, 2, 3].map((n) => (
-            <span key={n}>{marqueeText}</span>
-          ))}
-          {[0, 1, 2, 3].map((n) => (
-            <span key={`b${n}`}>{marqueeText}</span>
+          {[...words, ...words, ...words, ...words].map((w, i) => (
+            <span key={i}>{w}</span>
           ))}
         </div>
       </div>
 
-      {/* 3. NEW IN */}
-      <section className="hm-section">
-        <div className="hm-head">
+      {/* ===== 4. New In: left text, right slider ===== */}
+      <section className="hm-section hm-newIn">
+        <div className="hm-newText">
           <h2>New In</h2>
-          <p>New arrivals curated from design houses - added Monday to Saturday.</p>
-          <Link href="/new-in" className="hm-btn hm-btnDark">
-            Shop New In
-          </Link>
+          <p>New arrivals <em>curated</em> from design houses.</p>
+          <Link href="/new-in" className="hm-btn">Shop New In</Link>
         </div>
-        <Slider>
-          {newIn.map((p, i) => (
-            <ProductCard key={p.name} p={p} i={i} />
+        <Slider className="hm-four">
+          {newIn.map((n, i) => (
+            <Card key={n} name={n} i={i} price="Rs. 0,000.00" />
           ))}
         </Slider>
       </section>
 
-      {/* 4. CATEGORY TILES */}
-      <section className="hm-tiles">
+      {/* ===== 5. Category grid (2 x 2) ===== */}
+      <section className="hm-section hm-categories">
         {categories.map((c, i) => (
-          <Link key={c.name} href={c.href} className="hm-tile">
-            <img src={img(i + 1)} alt={c.name} loading="lazy" />
-            <span>{c.name}</span>
-          </Link>
+          <div key={c} className="hm-category">
+            <img src={img(i + 1)} alt={c} loading="lazy" />
+            <Link href="/clothing" className="hm-btn">{c}</Link>
+          </div>
         ))}
       </section>
 
-      {/* 5. SPOTLIGHT BANNER */}
-      <section className="hm-banner">
+      {/* ===== 6. Spotlight: image left, text right ===== */}
+      <section className="hm-spotlight">
         <img src={img(2)} alt="Traditional wear" loading="lazy" />
-        <div className="hm-bannerOverlay" />
-        <div className="hm-bannerText">
-          <h2>Spotlighting Traditional Wear</h2>
-          <p>
-            Shop for an upcoming gathering to everyday kurta-sets curated for
-            you!
-          </p>
-          <Link href="/clothing" className="hm-btn hm-btnLight">
-            Shop the edit
-          </Link>
+        <div>
+          <span>Spotlighting</span>
+          <h2>Traditional Wear</h2>
+          <p>From festive gatherings to everyday kurta sets.</p>
+          <Link href="/clothing" className="hm-btn">Shop the edit</Link>
         </div>
       </section>
 
-      {/* 6. TRENDING */}
+      {/* ===== 7. Trending slider ===== */}
       <section className="hm-section">
-        <div className="hm-head">
-          <h2>Trending this week</h2>
-          <p>
-            Top selling outfits which are back in stock now! Get your hands on
-            limited pieces!
-          </p>
-        </div>
-        <Slider>
-          {trending.map((p, i) => (
-            <ProductCard key={p.name} p={p} i={i + 2} />
+        <h2>Trending this week</h2>
+        <p>Popular pieces, back in stock.</p>
+        <Slider
+          className="hm-five"
+          footer={<Link href="/bestsellers" className="hm-btn">Shop Bestsellers</Link>}
+        >
+          {trending.map((n, i) => (
+            <Card key={n} name={n} i={i + 2} price="Rs. 0,000.00" />
           ))}
         </Slider>
       </section>
 
-      {/* 7. BESTSELLERS / BRANDS */}
+      {/* ===== 8. Two large images ===== */}
+      <section className="hm-duo">
+        <img src={img(3)} alt="Editorial look 1" loading="lazy" />
+        <img src={img(4)} alt="Editorial look 2" loading="lazy" />
+      </section>
+
+      {/* ===== 9. Favourite labels slider ===== */}
       <section className="hm-section">
-        <div className="hm-head">
-          <h2>Shop Bestsellers</h2>
-          <p>Discover brands which are customer favourites</p>
-        </div>
-        <Slider>
-          {brands.map((b, i) => (
-            <Link key={b} href={`/designers/${slug(b)}`} className="hm-card">
-              <div className="hm-cardImg">
-                <img src={img(i + 3)} alt={b} loading="lazy" />
-              </div>
-              <p className="hm-cardName hm-center">{b}</p>
-            </Link>
+        <h2 className="hm-narrow">
+          Discover labels which are customer <em>favourites</em>
+        </h2>
+        <Slider className="hm-six">
+          {collections.map((n, i) => (
+            <Card key={n} name={n} i={i} />
           ))}
         </Slider>
       </section>
 
-      {/* 8. CONSCIOUS EFFORT */}
-      <section className="hm-ce">
-        <div className="hm-head hm-headLight">
-          <h2>#ConsciousEffort India completes 10 years this year!</h2>
-          <p>
-            Watch the impact led in a decade by India's largest IP for conscious
-            design.
-          </p>
+      {/* ===== 10. Second video with big heading ===== */}
+      <section className="hm-story">
+        <h2>OUR <em>Journey</em></h2>
+        <div className="hm-video">
+          <video src={VIDEO} autoPlay muted loop playsInline />
         </div>
-        <Slider>
+      </section>
+
+      {/* ===== 11. Community circles ===== */}
+      <section className="hm-section hm-center">
+        <p className="hm-note">A short line about your community initiative.</p>
+        <h2>#OurCommunity</h2>
+        <Slider className="hm-six hm-people">
           {people.map((n, i) => (
-            <div key={n} className="hm-card hm-cardLight">
-              <div className="hm-cardImg hm-portrait">
-                <img src={img(i + 1)} alt={n} loading="lazy" />
-              </div>
-              <p className="hm-cardName hm-center">{n}</p>
-            </div>
+            <Card key={n} name={n} i={i + 1} />
           ))}
         </Slider>
-        <div className="hm-center hm-ceBtn">
-          <Link href="/conscious-effort" className="hm-btn hm-btnLight">
-            Go to #ConsciousEffort India
-          </Link>
+        <Link href="/conscious-effort" className="hm-btn">Explore the community</Link>
+      </section>
+
+      {/* ===== 12. Social gallery ===== */}
+      <section className="hm-follow">
+        <h2>Follow {HANDLE}</h2>
+        <div className="hm-gallery">
+          <div className="hm-galleryTrack">
+            {/* list 4 baar repeat hai taaki loop bina gap ke chale */}
+            {[...gallery, ...gallery, ...gallery, ...gallery].map((g, i) => (
+              <div key={i} className="hm-galleryItem">
+                <img src={img(i % gallery.length)} alt={g} />
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* 9. AS SEEN IN */}
+      {/* ===== 13. Press placeholders ===== */}
       <section className="hm-press">
-        <h2>As Seen In</h2>
-        <div className="hm-pressRow">
+        <p>As Seen In</p>
+        <div>
           {press.map((p) => (
-            <div key={p.name} className="hm-pressItem">
-              <img
-                src={p.src}
-                alt={p.name}
-                loading="lazy"
-                onError={(e) => {
-                  e.currentTarget.style.display = "none";
-                  e.currentTarget.nextSibling.style.display = "block";
-                }}
-              />
-              <span className="hm-pressText">{p.name}</span>
-            </div>
+            <span key={p}>{p}</span>
           ))}
         </div>
       </section>
