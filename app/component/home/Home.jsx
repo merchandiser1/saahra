@@ -1,5 +1,5 @@
 "use client";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { Playfair_Display, Cabin } from "next/font/google";
 import "./home.css";
@@ -9,9 +9,29 @@ const cabin = Cabin({ subsets: ["latin"], variable: "--hm-sans" });
 
 /* ===== Demo content: apna content yahan badlein ===== */
 const BRAND = "Your Brand";
-const HANDLE = "@yourbrand"; // gallery heading wala handle
-const VIDEO = "/saahraVideo.mp4";
-const img = (i) => `/s${(i % 5) + 1}.webp`;
+const HANDLE = "SaahraOfficial"; // gallery heading wala handle
+
+/* ===== MEDIA: sirf yahan file ke naam likhein =====
+   File "public" folder mein save karein, phir naam "/" ke saath likhein, jaise "/bag.webp".
+   "" ka matlab: abhi file nahi hai, kaala box dikhega. */
+const MEDIA = {
+  video1: "/saahraVideo.mp4", // upar wali video
+  video2: "/saahraVideo2.mp4", // neeche wali video
+  newIn: ["/s1.webp", "/s2.webp", "/s3.webp", "/s4.webp", "/s5.webp", "/s1.webp", "/s2.webp", "/s3.webp"],
+  categories: ["/s2.webp", "/s3.webp", "/s4.webp", "/s5.webp"], // Womenswear, Bags, Jewellery, Sleepwear
+  spotlight: "/s3.webp",
+  duo: ["/s4.webp", "/s5.webp"], // do badi images
+  trending: ["/s1.webp", "/s2.webp", "/s3.webp", "/s4.webp", "/s5.webp", "/s1.webp", "/s2.webp", "/s3.webp", "/s4.webp", "/s5.webp"],
+  labels: ["/s1.webp", "/s2.webp", "/s3.webp", "/s4.webp", "/s5.webp", "/s1.webp", "/s2.webp", "/s3.webp", "/s4.webp", "/s5.webp"],
+  people: ["/s1.webp", "/s2.webp", "/s3.webp", "/s4.webp", "/s5.webp", "/s1.webp", "/s2.webp", "/s3.webp", "/s4.webp", "/s5.webp", "/s1.webp", "/s2.webp"], // gol images
+  gallery: ["/s1.webp", "/s2.webp", "/s3.webp", "/s4.webp", "/s5.webp", "/s1.webp", "/s2.webp"], // Follow wali strip
+};
+
+// khali naam ke liye kaali image
+const BLACK =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Crect width='10' height='10'/%3E%3C/svg%3E";
+const img = (name) => name || BLACK;
+
 const list = (label, count) =>
   Array.from({ length: count }, (_, i) => `${label} ${i + 1}`);
 
@@ -25,10 +45,23 @@ const categories = ["Womenswear", "Bags", "Jewellery", "Sleepwear"];
 const words = ["Responsible", "Handcrafted", "Closed Loop", "Circular", "Climate Positive", "Community"];
 
 /* ===== Reusable slider (arrows upar ya neeche) ===== */
-function Slider({ children, className = "", footer }) {
+function Slider({ children, className = "", footer, auto = false }) {
   const ref = useRef(null);
   const scroll = (dir) =>
     ref.current?.scrollBy({ left: dir * ref.current.clientWidth * 0.8, behavior: "smooth" });
+
+  // auto scroll: har 3 second mein ek card, end par wapas shuru; mouse/focus par ruk jata hai
+  useEffect(() => {
+    if (!auto || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = setInterval(() => {
+      const el = ref.current;
+      if (!el || el.parentElement.matches(":hover, :focus-within")) return;
+      const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 2;
+      const step = el.firstElementChild.offsetWidth + 12;
+      el.scrollTo({ left: atEnd ? 0 : el.scrollLeft + step, behavior: "smooth" });
+    }, 3000);
+    return () => clearInterval(timer);
+  }, [auto]);
 
   return (
     <div className={`hm-slider ${className}`}>
@@ -47,11 +80,11 @@ function Slider({ children, className = "", footer }) {
 }
 
 /* ===== Product / collection card ===== */
-function Card({ name, i, price }) {
+function Card({ name, src, price }) {
   return (
     <div className="hm-card">
       <div className="hm-cardImg">
-        <img src={img(i)} alt={name} loading="lazy" />
+        <img src={img(src)} alt={name} loading="lazy" />
       </div>
       <p className="hm-cardName">{name}</p>
       {price && <p className="hm-price">{price}</p>}
@@ -64,7 +97,7 @@ export default function Home() {
     <div className={`hm ${playfair.variable} ${cabin.variable}`}>
       {/* ===== 1. Top video ===== */}
       <section className="hm-video">
-        <video src={VIDEO} autoPlay muted loop playsInline />
+        <video src={MEDIA.video1} autoPlay muted loop playsInline />
       </section>
 
       {/* ===== 2. Intro text (video ke neeche) ===== */}
@@ -92,9 +125,9 @@ export default function Home() {
           <p>New arrivals <em>curated</em> from design houses.</p>
           <Link href="/new-in" className="hm-btn">Shop New In</Link>
         </div>
-        <Slider className="hm-four">
+        <Slider className="hm-four" auto>
           {newIn.map((n, i) => (
-            <Card key={n} name={n} i={i} price="Rs. 0,000.00" />
+            <Card key={n} name={n} src={MEDIA.newIn[i]} price="Rs. 0,000.00" />
           ))}
         </Slider>
       </section>
@@ -103,7 +136,7 @@ export default function Home() {
       <section className="hm-section hm-categories">
         {categories.map((c, i) => (
           <div key={c} className="hm-category">
-            <img src={img(i + 1)} alt={c} loading="lazy" />
+            <img src={img(MEDIA.categories[i])} alt={c} loading="lazy" />
             <Link href="/clothing" className="hm-btn">{c}</Link>
           </div>
         ))}
@@ -111,7 +144,7 @@ export default function Home() {
 
       {/* ===== 6. Spotlight: image left, text right ===== */}
       <section className="hm-spotlight">
-        <img src={img(2)} alt="Traditional wear" loading="lazy" />
+        <img src={img(MEDIA.spotlight)} alt="Traditional wear" loading="lazy" />
         <div>
           <span>Spotlighting</span>
           <h2>Traditional Wear</h2>
@@ -129,15 +162,15 @@ export default function Home() {
           footer={<Link href="/bestsellers" className="hm-btn">Shop Bestsellers</Link>}
         >
           {trending.map((n, i) => (
-            <Card key={n} name={n} i={i + 2} price="Rs. 0,000.00" />
+            <Card key={n} name={n} src={MEDIA.trending[i]} price="Rs. 0,000.00" />
           ))}
         </Slider>
       </section>
 
       {/* ===== 8. Two large images ===== */}
       <section className="hm-duo">
-        <img src={img(3)} alt="Editorial look 1" loading="lazy" />
-        <img src={img(4)} alt="Editorial look 2" loading="lazy" />
+        <img src={img(MEDIA.duo[0])} alt="Editorial look 1" loading="lazy" />
+        <img src={img(MEDIA.duo[1])} alt="Editorial look 2" loading="lazy" />
       </section>
 
       {/* ===== 9. Favourite labels slider ===== */}
@@ -147,16 +180,15 @@ export default function Home() {
         </h2>
         <Slider className="hm-six">
           {collections.map((n, i) => (
-            <Card key={n} name={n} i={i} />
+            <Card key={n} name={n} src={MEDIA.labels[i]} />
           ))}
         </Slider>
       </section>
 
-      {/* ===== 10. Second video with big heading ===== */}
+      {/* ===== 10. Second video ===== */}
       <section className="hm-story">
-        <h2>OUR <em>Journey</em></h2>
         <div className="hm-video">
-          <video src={VIDEO} autoPlay muted loop playsInline />
+          <video src={MEDIA.video2} autoPlay muted loop playsInline />
         </div>
       </section>
 
@@ -164,11 +196,17 @@ export default function Home() {
       <section className="hm-section hm-center">
         <p className="hm-note">A short line about your community initiative.</p>
         <h2>#OurCommunity</h2>
-        <Slider className="hm-six hm-people">
-          {people.map((n, i) => (
-            <Card key={n} name={n} i={i + 1} />
-          ))}
-        </Slider>
+        <div className="hm-people">
+          <div className="hm-peopleTrack">
+            {/* list 2 baar hai taaki loop bina gap ke chale */}
+            {[...people, ...people].map((n, i) => (
+              <div key={i} className="hm-person">
+                <img src={img(MEDIA.people[i % people.length])} alt={n} />
+                <p>{n}</p>
+              </div>
+            ))}
+          </div>
+        </div>
         <Link href="/conscious-effort" className="hm-btn">Explore the community</Link>
       </section>
 
@@ -180,7 +218,7 @@ export default function Home() {
             {/* list 4 baar repeat hai taaki loop bina gap ke chale */}
             {[...gallery, ...gallery, ...gallery, ...gallery].map((g, i) => (
               <div key={i} className="hm-galleryItem">
-                <img src={img(i % gallery.length)} alt={g} />
+                <img src={img(MEDIA.gallery[i % gallery.length])} alt={g} />
               </div>
             ))}
           </div>
