@@ -82,14 +82,33 @@
 .hm-gallery:hover .hm-galleryTrack { animation-play-state: paused; }
 @keyframes hm-slideRight { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 
-/* ===== Press ===== */
-.hm-press { padding: 60px 7%; text-align: center; }
-.hm-press div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 30px; font: 700 22px var(--hm-serif), serif; }
+/* ===== Press (As Seen In) ===== */
+.hm-press { padding: 60px 7%; text-align: center; background: #fff; }
+.hm-press > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px 40px;
+  margin-top: 30px;
+  align-items: center;
+  justify-items: center;
+}
+.hm-press span { display: flex; justify-content: center; align-items: center; width: 100%; }
+.hm .hm-press img {
+  width: 300px;              /* logo bada karna ho to ye badhao (350px, 400px) */
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  background: #fff;
+  /* grey/off-white jpeg background ko pure white banata hai, black logo same rehta hai */
+  filter: brightness(1.1) contrast(1.35);
+  mix-blend-mode: multiply;
+}
 
 /* ===== Tablet ===== */
 @media (max-width: 1024px) {
   .hm-newIn { grid-template-columns: minmax(0, 1fr); }
   .hm .hm-card { flex-basis: calc((100% - 24px) / 3); }
+  .hm .hm-press img { width: 220px; }
 }
 
 /* ===== Mobile ===== */
@@ -101,5 +120,6 @@
   .hm-categories { grid-template-columns: 1fr; }
   .hm-person { width: 130px; margin-right: 14px; }
   .hm-galleryItem { width: 150px; height: 266px; margin-right: 12px; }
-  .hm-press div { grid-template-columns: 1fr 1fr; font-size: 18px; }
+  .hm-press > div { grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+  .hm .hm-press img { width: 150px; }
 }

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Playfair_Display, Cabin } from "next/font/google";
 import "./home.css";
@@ -25,6 +25,7 @@ const MEDIA = {
   labels: ["/s1.webp", "/s2.webp", "/s3.webp", "/s4.webp", "/s5.webp", "/s1.webp", "/s2.webp", "/s3.webp", "/s4.webp", "/s5.webp"],
   people: ["/s1.webp", "/s2.webp", "/s3.webp", "/s4.webp", "/s5.webp", "/s1.webp", "/s2.webp", "/s3.webp", "/s4.webp", "/s5.webp", "/s1.webp", "/s2.webp"], // gol images
   gallery: ["/s1.webp", "/s2.webp", "/s3.webp", "/s4.webp", "/s5.webp", "/s1.webp", "/s2.webp"], // Follow wali strip
+  press: ["/logo1.jpeg", "/logo2.jpeg", "/logo3.jpeg", "/logo4.jpeg", "/logo5.jpeg", "/logo6.jpeg"], // As Seen In logos
 };
 
 // khali naam ke liye kaali image
@@ -40,33 +41,38 @@ const trending = list("Trending Product", 10);
 const collections = list("Label", 10);
 const people = list("Member", 12);
 const gallery = list("Look", 7);
-const press = list("Press Logo", 6);
+const press = ["Vogue India", "Harper's Bazaar", "Platform", "The Telegraph", "The Times of India", "NDTV"];
 const categories = ["Womenswear", "Bags", "Jewellery", "Sleepwear"];
 const words = ["Responsible", "Handcrafted", "Closed Loop", "Circular", "Climate Positive", "Community"];
 
 /* ===== Reusable slider (arrows upar ya neeche) ===== */
 function Slider({ children, className = "", footer, auto = false }) {
   const ref = useRef(null);
+  const [mounted, setMounted] = useState(false);
+
+  // cards sirf browser mein load hone ke baad render hote hain (extension wala hydration error nahi aata)
+  useEffect(() => setMounted(true), []);
+
   const scroll = (dir) =>
     ref.current?.scrollBy({ left: dir * ref.current.clientWidth * 0.8, behavior: "smooth" });
 
   // auto scroll: har 3 second mein ek card, end par wapas shuru; mouse/focus par ruk jata hai
   useEffect(() => {
-    if (!auto || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!mounted || !auto || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = setInterval(() => {
       const el = ref.current;
-      if (!el || el.parentElement.matches(":hover, :focus-within")) return;
+      if (!el || !el.firstElementChild || el.parentElement.matches(":hover, :focus-within")) return;
       const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 2;
       const step = el.firstElementChild.offsetWidth + 12;
       el.scrollTo({ left: atEnd ? 0 : el.scrollLeft + step, behavior: "smooth" });
     }, 3000);
     return () => clearInterval(timer);
-  }, [auto]);
+  }, [auto, mounted]);
 
   return (
     <div className={`hm-slider ${className}`}>
       <div className="hm-track" ref={ref}>
-        {children}
+        {mounted ? children : null}
       </div>
       <div className="hm-controls">
         <div>{footer}</div>
@@ -225,12 +231,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ===== 13. Press placeholders ===== */}
+      {/* ===== 13. Press logos ===== */}
       <section className="hm-press">
         <p>As Seen In</p>
         <div>
-          {press.map((p) => (
-            <span key={p}>{p}</span>
+          {press.map((p, i) => (
+            <span key={p}>
+              <img src={img(MEDIA.press[i])} alt={p} loading="lazy" />
+            </span>
           ))}
         </div>
       </section>
