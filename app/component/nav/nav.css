@@ -1,7 +1,8 @@
 /* ================= Base ================= */
 .header {
   --logo-scale: 3.2; /* logo chhota lage to badhao (4, 5), bada lage to ghatao (2.5) */
-  position: relative; /* sticky hata diya, ab header scroll ke saath upar jayega */
+  position: sticky; /* scroll karne par header upar chipka rahega */
+  top: 0;
   z-index: 100;
   background: #000;
   color: #fff;

@@ -141,7 +141,7 @@ export default function Home() {
       {/* ===== 5. Category grid (2 x 2) ===== */}
       <section className="hm-section hm-categories">
         {categories.map((c, i) => (
-          <div key={c} className="hm-category">
+          <div key={c} className="hm-category" suppressHydrationWarning>
             <img src={img(MEDIA.categories[i])} alt={c} loading="lazy" />
             <Link href="/clothing" className="hm-btn">{c}</Link>
           </div>
@@ -149,7 +149,7 @@ export default function Home() {
       </section>
 
       {/* ===== 6. Spotlight: image left, text right ===== */}
-      <section className="hm-spotlight">
+      <section className="hm-spotlight" suppressHydrationWarning>
         <img src={img(MEDIA.spotlight)} alt="Traditional wear" loading="lazy" />
         <div>
           <span>Spotlighting</span>
@@ -174,7 +174,7 @@ export default function Home() {
       </section>
 
       {/* ===== 8. Two large images ===== */}
-      <section className="hm-duo">
+      <section className="hm-duo" suppressHydrationWarning>
         <img src={img(MEDIA.duo[0])} alt="Editorial look 1" loading="lazy" />
         <img src={img(MEDIA.duo[1])} alt="Editorial look 2" loading="lazy" />
       </section>
@@ -206,7 +206,7 @@ export default function Home() {
           <div className="hm-peopleTrack">
             {/* list 2 baar hai taaki loop bina gap ke chale */}
             {[...people, ...people].map((n, i) => (
-              <div key={i} className="hm-person">
+              <div key={i} className="hm-person" suppressHydrationWarning>
                 <img src={img(MEDIA.people[i % people.length])} alt={n} />
                 <p>{n}</p>
               </div>
@@ -223,7 +223,7 @@ export default function Home() {
           <div className="hm-galleryTrack">
             {/* list 4 baar repeat hai taaki loop bina gap ke chale */}
             {[...gallery, ...gallery, ...gallery, ...gallery].map((g, i) => (
-              <div key={i} className="hm-galleryItem">
+              <div key={i} className="hm-galleryItem" suppressHydrationWarning>
                 <img src={img(MEDIA.gallery[i % gallery.length])} alt={g} />
               </div>
             ))}
@@ -236,7 +236,7 @@ export default function Home() {
         <p>As Seen In</p>
         <div>
           {press.map((p, i) => (
-            <span key={p}>
+            <span key={p} suppressHydrationWarning>
               <img src={img(MEDIA.press[i])} alt={p} loading="lazy" />
             </span>
           ))}

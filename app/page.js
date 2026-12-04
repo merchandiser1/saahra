@@ -1,4 +1,4 @@
-import Home from "../component/home/Home";
+import Home from "./component/home/Home";
 
 export default function Page() {
   return <Home />;

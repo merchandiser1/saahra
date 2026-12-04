@@ -19,6 +19,9 @@ const cabin = Cabin({
   weight: ["400", "500", "600"],
 });
 
+// Login ka naya path (saahrauser/login)
+const LOGIN_HREF = "/saahrauser/login";
+
 const slug = (s) =>
   s
     .toLowerCase()
@@ -149,7 +152,7 @@ export default function Nav() {
         </Link>
 
         <div className="icons">
-          <Link href="/login" aria-label="Account" className="hideMobile">
+          <Link href={LOGIN_HREF} aria-label="Account" className="hideMobile">
             <FiUser size={20} />
           </Link>
           <button aria-label="Search">
@@ -221,7 +224,7 @@ export default function Nav() {
 
         {/* Sirf mobile drawer me dikhega */}
         <div className="drawerExtra">
-          <Link href="/login" onClick={closeAll}>
+          <Link href={LOGIN_HREF} onClick={closeAll}>
             <FiUser size={18} /> Account
           </Link>
           <Link href="/wishlist" onClick={closeAll}>
