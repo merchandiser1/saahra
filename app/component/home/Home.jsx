@@ -201,7 +201,7 @@ export default function Home() {
       {/* ===== 11. Community circles ===== */}
       <section className="hm-section hm-center">
         <p className="hm-note">A short line about your community initiative.</p>
-        <h2>#OurCommunity</h2>
+        <h2>#ConsciousEffort India</h2>
         <div className="hm-people">
           <div className="hm-peopleTrack">
             {/* list 2 baar hai taaki loop bina gap ke chale */}
