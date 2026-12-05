@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import styles from "./dashboard.module.css";
 
 const ICONS = {
   plus: <path d="M12 5v14M5 12h14" />,
@@ -58,11 +59,17 @@ const STAT_CARDS = [
 ];
 
 const formatDate = (v) =>
-  v ? new Date(v).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) : "";
+  v
+    ? new Date(v).toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+      })
+    : "";
 
 function LogoBox({ d }) {
   return (
-    <span className="adm-logo-box">
+    <span className={styles.logoBox}>
       {d.logo ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={d.logo} alt={d.name} />
@@ -85,7 +92,8 @@ export default function AdminDashboard() {
         const res = await fetch("/api/admin/designers", { cache: "no-store" });
         if (!res.ok) throw new Error("Could not load dashboard data.");
         const json = await res.json();
-        if (alive) setData({ designers: json.designers || [], stats: json.stats || null });
+        if (alive)
+          setData({ designers: json.designers || [], stats: json.stats || null });
       } catch (e) {
         if (alive) setError(e.message || "Something went wrong.");
       } finally {
@@ -98,9 +106,13 @@ export default function AdminDashboard() {
   }, []);
 
   const { designers, stats } = data;
-  const top = [...designers].sort((a, b) => (b.productsCount || 0) - (a.productsCount || 0)).slice(0, 6);
+  const top = [...designers]
+    .sort((a, b) => (b.productsCount || 0) - (a.productsCount || 0))
+    .slice(0, 6);
   const maxProducts = Math.max(1, ...top.map((d) => d.productsCount || 0));
-  const newest = [...designers].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).slice(0, 3);
+  const newest = [...designers]
+    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+    .slice(0, 3);
 
   return (
     <>
@@ -115,48 +127,62 @@ export default function AdminDashboard() {
         </Link>
       </div>
 
-      {error && <div className="adm-alert" role="alert">{error}</div>}
+      {error && (
+        <div className="adm-alert" role="alert">
+          {error}
+        </div>
+      )}
 
-      <section className="adm-stats" aria-label="Catalog summary">
+      <section className={styles.stats} aria-label="Catalog summary">
         {STAT_CARDS.map((s) => (
-          <div className="adm-stat" key={s.key}>
-            <span className="adm-stat-icon">
+          <div className={styles.stat} key={s.key}>
+            <span className={styles.statIcon}>
               <Icon name={s.icon} size={26} strokeWidth={1.4} />
             </span>
             <div>
-              <div className="adm-stat-num">
-                {loading ? <span className="adm-skel adm-skel-num" /> : Number(stats?.[s.key] || 0).toLocaleString("en-IN")}
+              <div className={styles.statNum}>
+                {loading ? (
+                  <span className={`adm-skel ${styles.skelNum}`} />
+                ) : (
+                  Number(stats?.[s.key] || 0).toLocaleString("en-IN")
+                )}
               </div>
-              <div className="adm-stat-label">{s.label}</div>
+              <div className={styles.statLabel}>{s.label}</div>
             </div>
           </div>
         ))}
       </section>
 
-      <div className="adm-two-col">
+      <div className={styles.twoCol}>
         <section className="adm-panel">
-          <div className="adm-panel-head">
+          <div className={styles.panelHead}>
             <h2>Products by designer</h2>
-            <Link href="/admin/designers" className="adm-link">View all</Link>
+            <Link href="/admin/designers" className={styles.link}>
+              View all
+            </Link>
           </div>
+
           {loading ? (
-            <div className="adm-skel adm-skel-block" />
+            <div className={`adm-skel ${styles.skelBlock}`} />
           ) : top.length === 0 ? (
-            <p className="adm-muted-text">No designers yet.</p>
+            <p className={styles.mutedText}>No designers yet.</p>
           ) : (
-            <ul className="adm-bars">
+            <ul className={styles.bars}>
               {top.map((d) => (
                 <li key={d._id}>
-                  <div className="adm-bar-row">
+                  <div className={styles.barRow}>
                     <Link href={`/admin/designers/${d._id}/edit`}>{d.name}</Link>
                     <span>
-                      {d.productsCount || 0} <small>({d.publishedCount || 0} published)</small>
+                      {d.productsCount || 0}{" "}
+                      <small>({d.publishedCount || 0} published)</small>
                     </span>
                   </div>
-                  <div className="adm-bar-track">
+                  <div className={styles.barTrack}>
                     <div
-                      className="adm-bar-fill"
-                      style={{ width: `${((d.productsCount || 0) / maxProducts) * 100}%` }}
+                      className={styles.barFill}
+                      style={{
+                        width: `${((d.productsCount || 0) / maxProducts) * 100}%`,
+                      }}
                     />
                   </div>
                 </li>
@@ -166,17 +192,22 @@ export default function AdminDashboard() {
         </section>
 
         <section className="adm-panel">
-          <div className="adm-panel-head">
+          <div className={styles.panelHead}>
             <h2>Newest designers</h2>
           </div>
+
           {loading ? (
-            <div className="adm-skel adm-skel-block" />
+            <div className={`adm-skel ${styles.skelBlock}`} />
           ) : newest.length === 0 ? (
-            <p className="adm-muted-text">Add your first designer to get started.</p>
+            <p className={styles.mutedText}>Add your first designer to get started.</p>
           ) : (
-            <div className="adm-mini-stack">
+            <div className={styles.miniStack}>
               {newest.map((d) => (
-                <Link href={`/admin/designers/${d._id}/edit`} className="adm-mini" key={d._id}>
+                <Link
+                  href={`/admin/designers/${d._id}/edit`}
+                  className={styles.mini}
+                  key={d._id}
+                >
                   <LogoBox d={d} />
                   <span>
                     <strong>{d.name}</strong>
