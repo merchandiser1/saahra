@@ -1,0 +1,59 @@
+/* ===== Add Designer page ===== */
+.adm .adm-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 24px;
+  align-items: start;
+}
+.adm .adm-form-side .adm-panel { margin-bottom: 16px; }
+
+.adm .adm-field { display: grid; gap: 8px; margin-bottom: 20px; }
+.adm .adm-field:last-child { margin-bottom: 0; }
+.adm .adm-field > label { font-weight: 600; color: var(--ink); font-size: 15px; }
+
+.adm .adm-field input[type="text"],
+.adm .adm-field textarea,
+.adm .adm-slug {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  outline: 0;
+}
+.adm .adm-field input:focus,
+.adm .adm-field textarea:focus,
+.adm .adm-slug:focus-within { border-color: #888; background: var(--surface); }
+
+.adm .adm-slug { display: flex; align-items: center; gap: 0; padding: 0 14px; }
+.adm .adm-slug input { border: 0 !important; background: transparent !important; padding: 12px 0 !important; }
+.adm .adm-slug span { color: var(--muted); white-space: nowrap; }
+
+.adm .adm-err { color: var(--danger); font-size: 13.5px; }
+
+/* Status select */
+.adm .adm-select { position: relative; display: inline-flex; align-items: center; }
+.adm .adm-select select {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 48px;
+  padding: 0 42px 0 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+}
+.adm .adm-select svg { position: absolute; right: 14px; pointer-events: none; color: var(--ink); }
+.adm .adm-select-block, .adm .adm-select-block select { width: 100%; }
+
+.adm .adm-form-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.adm .adm-form-actions .adm-btn { flex: 1; }
+
+@media (max-width: 1100px) {
+  .adm .adm-form { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .adm .adm-form-actions .adm-btn { flex: 1 1 100%; }
+}

@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { Cabin } from "next/font/google";
 import {
   FiUser,
@@ -101,13 +102,34 @@ const menu = [
 ];
 
 export default function Nav() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false); // drawer
   const [openSub, setOpenSub] = useState(null); // accordion
+  const [dbDesigners, setDbDesigners] = useState([]); // (1) NEW: admin wale designers
 
   const closeAll = () => {
     setOpen(false);
     setOpenSub(null);
   };
+
+  // (2) NEW: DB se designers lao + add hote hi refresh
+  useEffect(() => {
+    let alive = true;
+    const load = async () => {
+      try {
+        const res = await fetch("/api/designers", { cache: "no-store" });
+        if (!res.ok) return;
+        const json = await res.json();
+        if (alive && Array.isArray(json.designers)) setDbDesigners(json.designers);
+      } catch {}
+    };
+    load();
+    window.addEventListener("designers:updated", load);
+    return () => {
+      alive = false;
+      window.removeEventListener("designers:updated", load);
+    };
+  }, []);
 
   // Drawer khula ho to page scroll lock
   useEffect(() => {
@@ -128,6 +150,17 @@ export default function Nav() {
       window.removeEventListener("resize", onResize);
     };
   }, []);
+
+  // Admin pages par nav nahi dikhana (saare hooks ke BAAD hi rakhna)
+  if (pathname === "/admin" || pathname?.startsWith("/admin/")) return null;
+
+  // (3) NEW: Designers ke children me DB wale jod do (duplicate hata ke)
+  const finalMenu = menu.map((item) => {
+    if (item.name !== "Designers") return item;
+    const existing = new Set(item.children.map((c) => slug(c)));
+    const extra = dbDesigners.filter((d) => d?.slug && !existing.has(d.slug));
+    return { ...item, children: [...item.children, ...extra] };
+  });
 
   return (
     <header className={`header ${cabin.className}`}>
@@ -183,7 +216,7 @@ export default function Nav() {
           <FiX size={28} />
         </button>
 
-        {menu.map((item, i) => (
+        {finalMenu.map((item, i) => (
           <div
             key={item.name}
             className={`item ${item.children ? "hasDrop" : ""} ${
@@ -208,15 +241,20 @@ export default function Nav() {
 
             {item.children && (
               <div className="dropdown">
-                {item.children.map((c) => (
-                  <Link
-                    key={c}
-                    href={`${item.base}/${slug(c)}`}
-                    onClick={closeAll}
-                  >
-                    {c}
-                  </Link>
-                ))}
+                {/* (4) NEW: string ho ya {name, slug} object, dono chalenge */}
+                {item.children.map((c) => {
+                  const label = typeof c === "string" ? c : c.name;
+                  const path = typeof c === "string" ? slug(c) : c.slug;
+                  return (
+                    <Link
+                      key={path}
+                      href={`${item.base}/${path}`}
+                      onClick={closeAll}
+                    >
+                      {label}
+                    </Link>
+                  );
+                })}
               </div>
             )}
           </div>

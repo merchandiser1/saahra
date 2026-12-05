@@ -1,4 +1,6 @@
+
 import { Geist, Geist_Mono } from "next/font/google";
+import { Suspense } from "react";
 import Nav from "./component/nav/Nav";
 import Footer from "./component/Footer/Footer";
 import "./globals.css";
@@ -30,9 +32,17 @@ export default function RootLayout({ children }) {
         className={`${geistSans.variable} ${geistMono.variable}`}
         suppressHydrationWarning
       >
-        <Nav />
-        <main>{children}</main>
-        <Footer />
+        <Suspense fallback={null}>
+          <Nav />
+        </Suspense>
+
+        <Suspense fallback={null}>
+          <main>{children}</main>
+        </Suspense>
+
+        <Suspense fallback={null}>
+          <Footer />
+        </Suspense>
       </body>
     </html>
   );

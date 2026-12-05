@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import "./Footer.css";
 
 const saahraLinks = [
@@ -28,12 +29,17 @@ const infoLinks = [
 const payments = ["amex", "diners", "discover", "jcb", "mastercard", "visa"];
 
 export default function Footer() {
+  const pathname = usePathname();
+
   const handleSubmit = (e) => {
     e.preventDefault();
     // yahan apna newsletter API call laga sakti ho
     alert("Thanks for subscribing!");
     e.target.reset();
   };
+
+  // Admin pages par footer (aur WhatsApp button) nahi dikhana
+  if (pathname === "/admin" || pathname?.startsWith("/admin/")) return null;
 
   return (
     <footer className="footer">

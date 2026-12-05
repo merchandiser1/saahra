@@ -1,0 +1,430 @@
+/* ===== Manage Designer (edit) page ===== */
+
+.adm .dmg-page {
+  color: var(--ink);
+  width: 100%;
+  padding-bottom: 35px;
+}
+
+/* ---------- Breadcrumb ---------- */
+.adm .dmg-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.adm .dmg-crumbs a { color: var(--muted); }
+.adm .dmg-crumbs a:hover { color: var(--ink); text-decoration: underline; }
+.adm .dmg-crumbs span:last-child { color: var(--ink); font-weight: 500; }
+
+/* ---------- Header ---------- */
+.adm .dmg-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.adm .dmg-header h1 {
+  margin: 4px 0 6px;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 40px;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.adm .dmg-header p,
+.adm .dmg-section-head p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+.adm .dmg-header p.dmg-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* ---------- Cards ---------- */
+.adm .dmg-card {
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin-bottom: 24px;
+  min-width: 0;
+}
+.adm .dmg-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.adm .dmg-section-head h2 {
+  margin: 0 0 4px;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 22px;
+  color: var(--ink);
+}
+.adm .dmg-id {
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Form fields ---------- */
+.adm .dmg-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.adm .dmg-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+.adm .dmg-field input,
+.adm .dmg-field textarea,
+.adm .dmg-field select {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  padding: 12px 14px;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  outline: none;
+}
+.adm .dmg-field input::placeholder,
+.adm .dmg-field textarea::placeholder { color: var(--muted); }
+.adm .dmg-field input:focus,
+.adm .dmg-field textarea:focus,
+.adm .dmg-field select:focus {
+  border-color: #888;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+}
+.adm .dmg-field textarea { resize: vertical; min-height: 90px; }
+.adm .dmg-field select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 42px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
+.adm .dmg-full { grid-column: 1 / -1; }
+
+/* ---------- Buttons ---------- */
+.adm .dmg-primary,
+.adm .dmg-secondary {
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-family: inherit;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.18s ease, border-color 0.18s ease,
+    box-shadow 0.18s ease, transform 0.18s ease;
+}
+.adm .dmg-primary:active,
+.adm .dmg-secondary:active { transform: translateY(1px); }
+
+.adm .dmg-primary {
+  color: #fff;
+  background: linear-gradient(180deg, #2b2b2b 0%, #111 100%);
+  border: 1px solid #111;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
+}
+.adm .dmg-primary:hover {
+  background: linear-gradient(180deg, #3a3a3a 0%, #1c1c1c 100%);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+  transform: translateY(-1px);
+}
+
+.adm .dmg-secondary {
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #d9d9d9;
+}
+.adm .dmg-secondary:hover { background: #f5f5f5; border-color: #bdbdbd; }
+
+/* ---------- Upload boxes ---------- */
+.adm .dmg-bulk,
+.adm .dmg-image-upload {
+  border: 1.5px dashed #cfcfcf;
+  border-radius: 12px;
+  min-height: 145px;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  padding: 20px;
+  cursor: pointer;
+  color: var(--muted);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.adm .dmg-bulk:hover,
+.adm .dmg-image-upload:hover { border-color: #888; background: var(--peach); }
+.adm .dmg-bulk strong,
+.adm .dmg-image-upload strong { font-size: 16px; color: var(--ink); }
+.adm .dmg-bulk span:not(.dmg-upload-icon),
+.adm .dmg-image-upload small { font-size: 14px; color: var(--muted); }
+.adm .dmg-bulk small { font-size: 13px; color: var(--muted); }
+.adm .dmg-upload-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--peach);
+  font-size: 22px;
+  line-height: 1;
+  color: #444;
+}
+.adm .dmg-remove-file {
+  margin-top: 10px;
+  border: 0;
+  background: none;
+  color: var(--danger);
+  font-size: 14px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- Product stats ---------- */
+.adm .dmg-product-stats { display: flex; flex-wrap: wrap; gap: 14px; margin: 20px 0; }
+.adm .dmg-product-stats div {
+  min-width: 160px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.adm .dmg-product-stats strong {
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--ink);
+}
+.adm .dmg-product-stats span { font-size: 14px; color: var(--muted); }
+
+/* ---------- Empty state ---------- */
+.adm .dmg-empty {
+  border: 1.5px dashed #d8d8d8;
+  border-radius: 12px;
+  padding: 40px 20px;
+  text-align: center;
+}
+.adm .dmg-empty-icon { font-size: 34px; color: #999; }
+.adm .dmg-empty h3 {
+  margin: 10px 0 6px;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 20px;
+  color: var(--ink);
+}
+.adm .dmg-empty p { margin: 0 0 18px; font-size: 15px; color: var(--muted); }
+
+/* ---------- Products table ---------- */
+.adm .dmg-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.adm .dmg-table { width: 100%; border-collapse: collapse; min-width: 700px; text-align: left; }
+.adm .dmg-table th {
+  padding: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--peach);
+  color: var(--ink);
+}
+.adm .dmg-table td {
+  padding: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--text);
+}
+.adm .dmg-table td strong,
+.adm .dmg-table td small { display: block; }
+.adm .dmg-table td strong { color: var(--ink); font-size: 15px; }
+.adm .dmg-table td small { margin-top: 3px; color: var(--muted); font-size: 13px; }
+.adm .dmg-row-actions { display: flex; gap: 14px; }
+.adm .dmg-row-actions button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.adm .dmg-row-actions button:last-child { color: var(--danger); }
+
+/* ---------- Occasions ---------- */
+.adm .dmg-occasion-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.adm .dmg-occasion {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  background: var(--surface);
+}
+.adm .dmg-occasion:hover { background: var(--peach); }
+.adm .dmg-occasion.selected {
+  border-color: var(--dark);
+  background: var(--peach);
+  color: var(--ink);
+  font-weight: 600;
+}
+.adm .dmg-occasion input { accent-color: #111; }
+
+/* ---------- Image previews ---------- */
+.adm .dmg-image-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+.adm .dmg-image-item {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  min-width: 0;
+  background: var(--surface);
+}
+.adm .dmg-image-item img {
+  width: 100%;
+  height: 120px;
+  object-fit: contain;
+  background: var(--peach);
+  display: block;
+}
+.adm .dmg-image-item button {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.adm .dmg-image-item button:hover { background: var(--peach); }
+.adm .dmg-image-item small {
+  display: block;
+  padding: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Notice ---------- */
+.adm .dmg-notice {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--amber-bg);
+  border: 1px solid #f0d7ad;
+  color: var(--amber);
+  border-radius: 10px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.adm .dmg-notice button {
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* ---------- Footer actions ---------- */
+.adm .dmg-footer-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 960px) {
+  .adm .dmg-header h1 { font-size: 32px; }
+}
+
+@media (max-width: 750px) {
+  .adm .dmg-grid { grid-template-columns: 1fr; }
+  .adm .dmg-full { grid-column: auto; }
+  .adm .dmg-occasion-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .adm .dmg-header { flex-direction: column; align-items: stretch; }
+  .adm .dmg-header .dmg-secondary { width: 100%; }
+  .adm .dmg-card { padding: 18px; }
+  .adm .dmg-section-head h2 { font-size: 20px; }
+  .adm .dmg-product-heading { align-items: stretch; flex-direction: column; }
+  .adm .dmg-product-heading .dmg-primary { width: 100%; }
+}
+
+@media (max-width: 640px) {
+  .adm .dmg-header h1 { font-size: 28px; }
+}
+
+@media (max-width: 450px) {
+  .adm .dmg-footer-actions { flex-direction: column-reverse; }
+  .adm .dmg-footer-actions > * { width: 100%; }
+  .adm .dmg-product-stats > div { flex: 1 1 100%; }
+  .adm .dmg-occasion-grid { grid-template-columns: 1fr; }
+}
